@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environments and secrets
+.env
+.env.*
+!.env.example
+
+# Hugging Face cache
+.cache/
+huggingface_cache/
+
+# Model checkpoints
+*.ckpt
+*.safetensors
+*.pth
+*.pt
+*.bin
+
+# Data
+data/raw/
+data/processed/
+
+# Generated outputs
+outputs/
+runs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
