@@ -1,5 +1,4 @@
-import torch
-
+from ..src.texture_suppression.attention_modification import *
 from diffusers import StableDiffusionPipeline
 from diffusers.utils import load_image
 
@@ -18,6 +17,8 @@ pipeline.set_ip_adapter_scale(0.5)
 
 pipeline.enable_model_cpu_offload()
 
+update_diffusion_coef(pipeline.unet, diffusion_schedule(0, NUM_STEPS))
+
 image = load_image(
     "https://huggingface.co/datasets/huggingface/"
     "documentation-images/resolve/main/"
@@ -34,9 +35,10 @@ result = pipeline(
     ),
     ip_adapter_image=image,
     generator=generator,
-    num_inference_steps=100,
+    num_inference_steps=NUM_STEPS,
     height=512,
     width=512,
+    callback_on_step_end=callback_on_step_end,
 )
 
 output_path = "outputs/baseline.png"
