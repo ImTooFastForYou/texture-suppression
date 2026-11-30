@@ -1,5 +1,6 @@
 import torch
-
+from pathlib import Path
+from glob import glob
 from texture_suppression.attention_modification import (
     NUM_STEPS,
     replace_ip_adapter_processors,
@@ -21,22 +22,21 @@ pipeline.load_ip_adapter(
     weight_name="ip-adapter-plus_sd15.safetensors",
 )
 
-pipeline.set_ip_adapter_scale(0.5)
-
 generator = torch.Generator(device="cpu").manual_seed(0)
 
-image = load_image(
-    "https://huggingface.co/datasets/huggingface/"
-    "documentation-images/resolve/main/"
-    "diffusers/ip_adapter_diner.png"
-)
+path = Path("dtd-r1.0.1/dtd/images/cracked")
+image = sorted(path.glob("cracked_0052.jpg"))
+
+image = load_image(str(image[0]))
 
 ### Generation without NegativeAttention ###
+
+pipeline.set_ip_adapter_scale(0.0)
 
 pipeline.enable_model_cpu_offload()
 
 result = pipeline(
-    prompt="A polar bear sitting in a chair drinking a milkshake",
+    prompt="A close-up photograph of a cracked surface.",
     negative_prompt=(
         "deformed, ugly, wrong proportions, low resolution, "
         "bad anatomy, worst quality, low quality"
@@ -56,6 +56,7 @@ print(f"Image saved to {output_path}")
 # -----------------------------------------------------------------------------
 
 ### Generation with NegativeAttention ###
+pipeline.set_ip_adapter_scale(1.0)
 
 unet = pipeline.components["unet"]
 replace_ip_adapter_processors(unet)
@@ -63,7 +64,7 @@ pipeline.enable_model_cpu_offload()
 update_diffusion_coef(unet, diffusion_schedule(0, NUM_STEPS))
 
 result = pipeline(
-    prompt="A polar bear sitting in a chair drinking a milkshake",
+    prompt="A close-up photograph of a cracked surface.",
     negative_prompt=(
         "deformed, ugly, wrong proportions, low resolution, "
         "bad anatomy, worst quality, low quality"
