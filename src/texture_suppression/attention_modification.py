@@ -1,4 +1,4 @@
-from ..texture_suppression.attention_processor import *
+from .attention_processor import *
 
 NUM_STEPS = 100
 
@@ -16,8 +16,8 @@ def replace_ip_adapter_processors(unet):
                 cross_attention_dim=old_processor.cross_attention_dim,
                 num_tokens=old_processor.num_tokens,
                 scale=old_processor.scale,
-                lambda_layer=1.0,
-                diffusion_coef=1.0,
+                layer_scale=1.0,
+                diffusion_scale=1.0,
             )
 
             new_processor.load_state_dict(old_processor.state_dict())
@@ -47,7 +47,7 @@ def update_diffusion_coef(unet, coef):
     for processor in unet.attn_processors.values():
 
         if isinstance(processor, NegativeIPAdapterAttnProcessor2_0):
-            processor.diffusion_coef = coef
+            processor.diffusion_scale = coef
 
 
 def callback_on_step_end(pipe, step, timestep, callback_kwargs):
@@ -58,6 +58,6 @@ def callback_on_step_end(pipe, step, timestep, callback_kwargs):
 
         coef = diffusion_schedule(next_step, NUM_STEPS)
 
-        update_diffusion_coef(pipe.unet, coef)
+        update_diffusion_coef(pipe.components["unet"], coef)
 
     return callback_kwargs
