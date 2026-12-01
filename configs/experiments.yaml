@@ -1,0 +1,67 @@
+experiment:
+  name: experiment_texture_suppression
+
+seeds:
+  - 0
+  - 42
+  - 123
+  - 727
+
+lambda_values:
+  - 0.25
+  - 0.5
+  - 0.75
+  - 1.0
+
+categories:
+  cracked:
+    references:
+      - dtd-r1.0.1/dtd/images/cracked/cracked_0004.jpg
+      - dtd-r1.0.1/dtd/images/cracked/cracked_0052.jpg
+      - dtd-r1.0.1/dtd/images/cracked/cracked_0077.jpg
+
+    prompts:
+      - id: neutral
+        text: "A close-up photograph of a very old and damaged wall"
+
+      - id: explicit
+        text: "A close-up photograph of a heavily cracked surface"
+
+  woven:
+    references:
+      - dtd-r1.0.1/dtd/images/woven/woven_0003.jpg
+      - dtd-r1.0.1/dtd/images/woven/woven_0012.jpg
+      - dtd-r1.0.1/dtd/images/woven/woven_0048.jpg
+
+    prompts:
+      - id: neutral
+        text: "A close-up photograph of a natural wicker surface"
+
+      - id: explicit
+        text: "A close-up photograph of a tightly woven wicker surface"
+  
+  meshed:
+    references:
+      - dtd-r1.0.1/dtd/images/meshed/meshed_0025.jpg
+      - dtd-r1.0.1/dtd/images/meshed/meshed_0098.jpg
+      - dtd-r1.0.1/dtd/images/meshed/meshed_0138.jpg
+
+    prompts:
+      - id: neutral
+        text: "A close-up photograph of a grid"
+
+      - id: explicit
+        text: "A close-up photograph of a wire mesh"
+
+  cobwebbed:
+      references:
+        - dtd-r1.0.1/dtd/images/cobwebbed/cobwebbed_0050.jpg
+        - dtd-r1.0.1/dtd/images/cobwebbed/cobwebbed_0072.jpg
+        - dtd-r1.0.1/dtd/images/cobwebbed/cobwebbed_0156.jpg
+
+      prompts:
+        - id: neutral
+          text: "A close-up photograph of a cobwebbed pattern"
+
+        - id: explicit
+          text: "A close-up photograph of a natural cobweb"
