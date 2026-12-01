@@ -1,11 +1,8 @@
 import torch
 import yaml
 from texture_suppression.attention_modification import (
-    NUM_STEPS,
-    replace_ip_adapter_processors,
     diffusion_schedule,
     update_diffusion_coef,
-    callback_on_step_end,
 )
 from diffusers import StableDiffusionPipeline
 from experiments import ExperimentCase
@@ -21,14 +18,29 @@ pipeline.load_ip_adapter(
     weight_name="ip-adapter-plus_sd15.safetensors",
 )
 
-unet = pipeline.components["unet"]
-replace_ip_adapter_processors(unet)
-pipeline.enable_model_cpu_offload()
-update_diffusion_coef(unet, diffusion_schedule(0, NUM_STEPS))
-
 with open("configs/experiments.yaml", "r") as file:
     config = yaml.safe_load(file)
 
-cracked_experiment = ExperimentCase("cracked", 0, config["categories"]["cracked"])
+NUM_STEPS = config["generation"]["num_steps"]
 
-cracked_experiment.run_experiment(pipeline, callback_on_step_end)
+
+def callback_on_step_end(pipe, step, timestep, callback_kwargs):
+
+    next_step = step + 1
+
+    if next_step < NUM_STEPS:
+
+        coef = diffusion_schedule(next_step, NUM_STEPS)
+
+        update_diffusion_coef(pipe.components["unet"], coef)
+
+    return callback_kwargs
+
+
+category_list = list(config["categories"].keys())
+
+for category in category_list:
+    experiment = ExperimentCase(
+        category, 0, 1.0, config["categories"][category], NUM_STEPS
+    )
+    experiment.run_experiment(pipeline, callback_on_step_end)

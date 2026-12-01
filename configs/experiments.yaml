@@ -1,6 +1,9 @@
 experiment:
   name: experiment_texture_suppression
 
+generation:
+  num_steps: 50
+
 seeds:
   - 0
   - 42

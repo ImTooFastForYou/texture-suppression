@@ -1,9 +1,7 @@
 from .attention_processor import *
 
-NUM_STEPS = 100
 
-
-def replace_ip_adapter_processors(unet):
+def replace_ip_adapter_processors(unet, layer_scale):
 
     new_processors = {}
 
@@ -16,7 +14,7 @@ def replace_ip_adapter_processors(unet):
                 cross_attention_dim=old_processor.cross_attention_dim,
                 num_tokens=old_processor.num_tokens,
                 scale=old_processor.scale,
-                layer_scale=1.0,
+                layer_scale=layer_scale,
                 diffusion_scale=1.0,
             )
 
@@ -48,16 +46,3 @@ def update_diffusion_coef(unet, coef):
 
         if isinstance(processor, NegativeIPAdapterAttnProcessor2_0):
             processor.diffusion_scale = coef
-
-
-def callback_on_step_end(pipe, step, timestep, callback_kwargs):
-
-    next_step = step + 1
-
-    if next_step < NUM_STEPS:
-
-        coef = diffusion_schedule(next_step, NUM_STEPS)
-
-        update_diffusion_coef(pipe.components["unet"], coef)
-
-    return callback_kwargs
