@@ -235,25 +235,58 @@ class NegativeIPAdapterAttnProcessor2_0(IPAdapterAttnProcessor2_0):
 
                     # the output of sdp = (batch, num_heads, seq_len, head_dim)
                     # TODO: add support for attn.scale when we move to Torch 2.1
-                    current_ip_hidden_states = F.scaled_dot_product_attention(
-                        query,
-                        ip_key,
-                        ip_value,
-                        attn_mask=None,
-                        dropout_p=0.0,
-                        is_causal=False,
-                    )
-
-                    current_ip_hidden_states = current_ip_hidden_states.transpose(
-                        1, 2
-                    ).reshape(batch_size, -1, attn.heads * head_dim)
-                    current_ip_hidden_states = current_ip_hidden_states.to(query.dtype)
                     neg_scale = (
                         ip_adapter_scale * self.layer_scale * self.diffusion_scale
                     )
-                    hidden_states = self._apply_suppression(
-                        hidden_states, current_ip_hidden_states, neg_scale
-                    )
+
+                    if (
+                        self.mode == "neg_cfg"
+                        and batch_size % 2 == 0
+                        and neg_scale != 0
+                    ):
+                        half = batch_size // 2
+                        ip_uncond = F.scaled_dot_product_attention(
+                            query[:half],
+                            ip_key[half:],
+                            ip_value[half:],
+                            attn_mask=None,
+                            dropout_p=0.0,
+                            is_causal=False,
+                        )
+                        ip_uncond = (
+                            ip_uncond.transpose(1, 2)
+                            .reshape(half, -1, attn.heads * head_dim)
+                            .to(query.dtype)
+                        )
+                        hidden_states = torch.cat(
+                            [
+                                hidden_states[:half] + neg_scale * ip_uncond,
+                                hidden_states[half:],
+                            ],
+                            dim=0,
+                        )
+                    else:
+                        current_ip_hidden_states = F.scaled_dot_product_attention(
+                            query,
+                            ip_key,
+                            ip_value,
+                            attn_mask=None,
+                            dropout_p=0.0,
+                            is_causal=False,
+                        )
+
+                        current_ip_hidden_states = current_ip_hidden_states.transpose(
+                            1, 2
+                        ).reshape(batch_size, -1, attn.heads * head_dim)
+                        current_ip_hidden_states = current_ip_hidden_states.to(
+                            query.dtype
+                        )
+                        neg_scale = (
+                            ip_adapter_scale * self.layer_scale * self.diffusion_scale
+                        )
+                        hidden_states = self._apply_suppression(
+                            hidden_states, current_ip_hidden_states, neg_scale
+                        )
 
         # linear proj
         hidden_states = attn.to_out[0](hidden_states)
