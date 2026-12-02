@@ -3,6 +3,7 @@ import yaml
 from texture_suppression.attention_modification import (
     diffusion_schedule,
     update_diffusion_coef,
+    replace_ip_adapter_processors,
 )
 from diffusers import StableDiffusionPipeline
 from experiments import ExperimentCase
@@ -17,6 +18,10 @@ pipeline.load_ip_adapter(
     subfolder="models",
     weight_name="ip-adapter-plus_sd15.safetensors",
 )
+
+unet = pipeline.components["unet"]
+replace_ip_adapter_processors(unet)
+pipeline.enable_model_cpu_offload()
 
 with open("configs/experiments.yaml", "r") as file:
     config = yaml.safe_load(file)
@@ -44,3 +49,4 @@ for category in category_list:
         category, 0, 1.0, config["categories"][category], NUM_STEPS
     )
     experiment.run_experiment(pipeline, callback_on_step_end)
+    break

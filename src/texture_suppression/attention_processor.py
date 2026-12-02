@@ -14,10 +14,14 @@ class NegativeIPAdapterAttnProcessor2_0(IPAdapterAttnProcessor2_0):
         scale=1.0,
         layer_scale=1.0,
         diffusion_scale=1.0,
+        mode="ortho",
+        cond_only=True,
     ):
         super().__init__(hidden_size, cross_attention_dim, num_tokens, scale)
         self.layer_scale = layer_scale
         self.diffusion_scale = diffusion_scale
+        self.mode = mode
+        self.cond_only = cond_only
 
     def __call__(
         self,
@@ -213,8 +217,10 @@ class NegativeIPAdapterAttnProcessor2_0(IPAdapterAttnProcessor2_0):
                             * self.layer_scale
                             * self.diffusion_scale
                         )
-                        hidden_states = hidden_states - neg_scale * (
-                            _current_ip_hidden_states * mask_downsample
+                        hidden_states = self._apply_suppression(
+                            hidden_states,
+                            _current_ip_hidden_states * mask_downsample,
+                            neg_scale,
                         )
                 else:
                     ip_key = to_k_ip(current_ip_hidden_states)
@@ -245,7 +251,9 @@ class NegativeIPAdapterAttnProcessor2_0(IPAdapterAttnProcessor2_0):
                     neg_scale = (
                         ip_adapter_scale * self.layer_scale * self.diffusion_scale
                     )
-                    hidden_states = hidden_states - neg_scale * current_ip_hidden_states
+                    hidden_states = self._apply_suppression(
+                        hidden_states, current_ip_hidden_states, neg_scale
+                    )
 
         # linear proj
         hidden_states = attn.to_out[0](hidden_states)
@@ -263,3 +271,21 @@ class NegativeIPAdapterAttnProcessor2_0(IPAdapterAttnProcessor2_0):
         hidden_states = hidden_states / attn.rescale_output_factor
 
         return hidden_states
+
+    def _apply_suppression(self, hidden_states, ip_states, neg_scale):
+        if neg_scale == 0:
+            return hidden_states
+
+        def _suppress(h, ip):
+            if self.mode == "ortho":
+                dot = torch.clamp((h * ip).sum(dim=-1, keepdim=True), min=0.0)
+                norm_sq = (ip * ip).sum(dim=-1, keepdim=True) + 1e-6
+                return h - neg_scale * (dot / norm_sq) * ip
+            return h - neg_scale * ip
+
+        if self.cond_only and hidden_states.shape[0] % 2 == 0:
+            half = hidden_states.shape[0] // 2
+            cond_out = _suppress(hidden_states[half:], ip_states[half:])
+            return torch.cat([hidden_states[:half], cond_out], dim=0)
+
+        return _suppress(hidden_states, ip_states)

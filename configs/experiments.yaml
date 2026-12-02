@@ -10,7 +10,7 @@ seeds:
   - 123
   - 727
 
-lambda_values:
+layer_scale:
   - 0.25
   - 0.5
   - 0.75
@@ -25,10 +25,10 @@ categories:
 
     prompts:
       - id: neutral
-        text: "A close-up photograph of a very old and damaged wall"
+        text: "A close-up photograph of an old dry concrete wall"
 
       - id: explicit
-        text: "A close-up photograph of a heavily cracked surface"
+        text: "A close-up photograph of an old cracked concrete wall"
 
   woven:
     references:
@@ -38,10 +38,10 @@ categories:
 
     prompts:
       - id: neutral
-        text: "A close-up photograph of a natural wicker surface"
+        text: "A photograph of a rustic picnic basket on a wooden table"
 
       - id: explicit
-        text: "A close-up photograph of a tightly woven wicker surface"
+        text: "A photograph of a tightly woven wicker basket on a wooden table"
   
   meshed:
     references:
@@ -51,10 +51,10 @@ categories:
 
     prompts:
       - id: neutral
-        text: "A close-up photograph of a grid"
+        text: "A close-up photograph of an industrial metal cabinet door"
 
       - id: explicit
-        text: "A close-up photograph of a wire mesh"
+        text: "A close-up photograph of a metal wire mesh cabinet door"
 
   cobwebbed:
       references:
@@ -64,7 +64,7 @@ categories:
 
       prompts:
         - id: neutral
-          text: "A close-up photograph of a cobwebbed pattern"
+          text: "A photograph of a dark abandoned attic corner with wooden beams"
 
         - id: explicit
-          text: "A close-up photograph of a natural cobweb"
+          text: "A photograph of an abandoned attic corner covered in cobwebs"

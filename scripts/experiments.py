@@ -1,6 +1,5 @@
 import torch
 from texture_suppression.attention_modification import (
-    replace_ip_adapter_processors,
     diffusion_schedule,
     update_diffusion_coef,
 )
@@ -31,6 +30,10 @@ def generate_image(
             num_inference_steps=num_steps,
         )
     else:
+        update_diffusion_coef(
+            pipeline.components["unet"],
+            diffusion_schedule(0, num_steps),
+        )
         result = pipeline(
             prompt=prompt,
             negative_prompt=(
@@ -56,8 +59,6 @@ class ExperimentCase:
 
     def run_experiment(self, pipeline, callback_on_step_end):
         unet = pipeline.components["unet"]
-        replace_ip_adapter_processors(unet, self.layer_scale)
-        pipeline.enable_model_cpu_offload()
         update_diffusion_coef(unet, diffusion_schedule(0, self.num_steps))
         for prompt in self.category_config["prompts"]:
             print(f"\nRunning prompt: {prompt["text"]}")
