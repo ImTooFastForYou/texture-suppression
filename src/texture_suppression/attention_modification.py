@@ -3,7 +3,7 @@ from .attention_processor import NegativeIPAdapterAttnProcessor2_0
 from diffusers.models.attention_processor import IPAdapterAttnProcessor2_0
 
 
-def resolve_layer_scale(layer_name: str, layer_scale) -> float:
+def resolve_layer_scale(layer_name, layer_scale):
     if isinstance(layer_scale, (int, float)):
         return float(layer_scale)
     for prefix in sorted(layer_scale.keys(), key=len, reverse=True):
@@ -32,10 +32,18 @@ def update_diffusion_coef(unet, coef):
             processor.diffusion_scale = coef
 
 
-def update_layer_scales(unet, layer_scale):
+def update_layer_scales(unet, layer_scale, global_scale=1.0):
     for name, processor in unet.attn_processors.items():
         if isinstance(processor, NegativeIPAdapterAttnProcessor2_0):
-            processor.layer_scale = resolve_layer_scale(name, layer_scale)
+            processor.layer_scale = (
+                resolve_layer_scale(name, layer_scale) * global_scale
+            )
+
+
+def update_suppression_mode(unet, mode: str):
+    for processor in unet.attn_processors.values():
+        if isinstance(processor, NegativeIPAdapterAttnProcessor2_0):
+            processor.mode = mode
 
 
 def replace_ip_adapter_processors(unet, layer_scale=1.0, mode="ortho", cond_only=True):
