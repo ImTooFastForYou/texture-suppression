@@ -13,6 +13,7 @@ def generate_image(
     texture_image,
     num_steps,
     seed,
+    schedule="window",
     is_baseline=True,
     callback_on_step_end=None,
 ):
@@ -32,7 +33,7 @@ def generate_image(
     else:
         update_diffusion_coef(
             pipeline.components["unet"],
-            diffusion_schedule(0, num_steps),
+            diffusion_schedule(0, num_steps, schedule),
         )
         result = pipeline(
             prompt=prompt,
@@ -50,34 +51,45 @@ def generate_image(
 
 
 class ExperimentCase:
-    def __init__(self, category_name, seed, layer_scale, category_config, num_steps=30):
+    def __init__(
+        self,
+        name,
+        category_name,
+        seed,
+        category_config,
+        schedule="window",
+        num_steps=30,
+    ):
+        self.name = name
         self.category_name = category_name
         self.seed = seed
         self.category_config = category_config
+        self.schedule = schedule
         self.num_steps = num_steps
-        self.layer_scale = layer_scale
 
     def run_experiment(self, pipeline, callback_on_step_end):
         unet = pipeline.components["unet"]
         update_diffusion_coef(unet, diffusion_schedule(0, self.num_steps))
+        print(f"Starting experiment {self.name} on seed {self.seed}...")
         for prompt in self.category_config["prompts"]:
             print(f"\nRunning prompt: {prompt["text"]}")
             print("\nGenerating baseline...")
             output_baseline = (
-                "outputs/"
+                "outputs/baselines/"
                 + self.category_name
                 + "/"
                 + prompt["id"]
-                + "/baseline/"
+                + "/"
                 + str(self.seed)
                 + "/baseline.jpg"
             )
             baseline_path = Path(output_baseline)
-            baseline_path.parent.mkdir(parents=True, exist_ok=True)
-            image = load_image(self.category_config["references"][0])
-            generate_image(
-                pipeline, prompt["text"], image, self.num_steps, self.seed
-            ).save(output_baseline)
+            if not baseline_path.exists():
+                baseline_path.parent.mkdir(parents=True, exist_ok=True)
+                image = load_image(self.category_config["references"][0])
+                generate_image(
+                    pipeline, prompt["text"], image, self.num_steps, self.seed
+                ).save(output_baseline)
             print("\nGenerating suppressed images...")
             for idx, image_path in enumerate(self.category_config["references"]):
                 print(
@@ -86,6 +98,8 @@ class ExperimentCase:
                 image = load_image(image_path)
                 output_suppressed = (
                     "outputs/"
+                    + self.name
+                    + "/"
                     + self.category_name
                     + "/"
                     + prompt["id"]
@@ -95,6 +109,8 @@ class ExperimentCase:
                     + image_path.split("/")[-1]
                 )
                 suppressed_path = Path(output_suppressed)
+                if suppressed_path.exists():
+                    continue
                 suppressed_path.parent.mkdir(parents=True, exist_ok=True)
                 generate_image(
                     pipeline,
@@ -102,7 +118,8 @@ class ExperimentCase:
                     image,
                     self.num_steps,
                     self.seed,
+                    self.schedule,
                     False,
                     callback_on_step_end,
                 ).save(output_suppressed)
-        print("\nExperiment has been run entirely.")
+        print("\nExperiment has been run entirely.\n")
