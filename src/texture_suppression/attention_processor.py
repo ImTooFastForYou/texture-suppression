@@ -238,6 +238,8 @@ class NegativeIPAdapterAttnProcessor2_0(IPAdapterAttnProcessor2_0):
                     neg_scale = (
                         ip_adapter_scale * self.layer_scale * self.diffusion_scale
                     )
+                    if neg_scale == 0:
+                        continue
 
                     if (
                         self.mode == "neg_cfg"
@@ -284,6 +286,8 @@ class NegativeIPAdapterAttnProcessor2_0(IPAdapterAttnProcessor2_0):
                         neg_scale = (
                             ip_adapter_scale * self.layer_scale * self.diffusion_scale
                         )
+                        if neg_scale == 0:
+                            continue
                         hidden_states = self._apply_suppression(
                             hidden_states, current_ip_hidden_states, neg_scale
                         )
@@ -311,9 +315,11 @@ class NegativeIPAdapterAttnProcessor2_0(IPAdapterAttnProcessor2_0):
 
         def _suppress(h, ip):
             if self.mode == "ortho":
-                dot = torch.clamp((h * ip).sum(dim=-1, keepdim=True), min=0.0)
-                norm_sq = (ip * ip).sum(dim=-1, keepdim=True) + 1e-6
-                return h - neg_scale * (dot / norm_sq) * ip
+                h_f, ip_f = h.float(), ip.float()
+                dot = torch.clamp((h_f * ip_f).sum(dim=-1, keepdim=True), min=0.0)
+                norm_sq = (ip_f * ip_f).sum(dim=-1, keepdim=True) + 1e-6
+                out = h_f - neg_scale * (dot / norm_sq) * ip_f
+                return out.to(h.dtype)
             return h - neg_scale * ip
 
         if self.cond_only and hidden_states.shape[0] % 2 == 0:
