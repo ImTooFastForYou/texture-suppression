@@ -3,6 +3,8 @@ import yaml
 from texture_suppression.attention_modification import (
     diffusion_schedule,
     update_diffusion_coef,
+    update_suppression_mode,
+    update_layer_scales,
     replace_ip_adapter_processors,
 )
 from diffusers import StableDiffusionPipeline
@@ -29,24 +31,38 @@ with open("configs/experiments.yaml", "r") as file:
 NUM_STEPS = config["generation"]["num_steps"]
 
 
-def callback_on_step_end(pipe, step, timestep, callback_kwargs):
+def make_callback(schedule):
+    def callback_on_step_end(pipe, step, timestep, callback_kwargs):
+        next_step = step + 1
+        if next_step < NUM_STEPS:
+            coef = diffusion_schedule(next_step, NUM_STEPS, schedule)
+            update_diffusion_coef(pipe.components["unet"], coef)
+        return callback_kwargs
 
-    next_step = step + 1
-
-    if next_step < NUM_STEPS:
-
-        coef = diffusion_schedule(next_step, NUM_STEPS)
-
-        update_diffusion_coef(pipe.components["unet"], coef)
-
-    return callback_kwargs
+    return callback_on_step_end
 
 
 category_list = list(config["categories"].keys())
 
-for category in category_list:
-    experiment = ExperimentCase(
-        category, 0, 1.0, config["categories"][category], NUM_STEPS
-    )
-    experiment.run_experiment(pipeline, callback_on_step_end)
-    break
+for mode in config["modes"]:
+    update_suppression_mode(unet, mode)
+    mult = config["mode_multipliers"][mode]
+
+    for schedule in config["schedules"]:
+        callback = make_callback(schedule)
+
+        for profile_name, profile_dict in config["layer_profiles"].items():
+            exp_name = f"{mode}_{schedule}_{profile_name}"
+            update_layer_scales(unet, profile_dict, global_scale=mult)
+
+            for seed in config["seeds"]:
+                for category in category_list:
+                    experiment = ExperimentCase(
+                        exp_name,
+                        category,
+                        seed,
+                        config["categories"][category],
+                        schedule,
+                        NUM_STEPS,
+                    )
+                    experiment.run_experiment(pipeline, callback)

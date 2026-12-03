@@ -2,26 +2,51 @@ experiment:
   name: experiment_texture_suppression
 
 generation:
-  num_steps: 50
+  num_steps: 30
 
 seeds:
   - 0
   - 42
-  - 123
-  - 727
 
-layer_scale:
-  - 0.25
-  - 0.5
-  - 0.75
-  - 1.0
+modes:
+  - sub
+  - neg_cfg
+  - ortho
+
+schedules:
+  - constant
+  - window
+  - quad
+
+mode_multipliers:
+  sub: 1.0
+  neg_cfg: 1.0
+  ortho: 2.0
+
+layer_profiles:
+  all_uniform:
+    down_blocks: 1.0
+    mid_block: 1.0
+    up_blocks: 1.0
+
+  up_only:
+    up_blocks.1: 0.4
+    up_blocks.2: 1.0
+    up_blocks.3: 1.0
+
+  up_fine:
+    up_blocks.2: 1.0
+    up_blocks.3: 0.8
+
+  down_mid:
+    down_blocks: 1.0
+    mid_block: 1.0
 
 categories:
   cracked:
     references:
       - dtd-r1.0.1/dtd/images/cracked/cracked_0004.jpg
       - dtd-r1.0.1/dtd/images/cracked/cracked_0052.jpg
-      - dtd-r1.0.1/dtd/images/cracked/cracked_0077.jpg
 
     prompts:
       - id: neutral
@@ -33,7 +58,6 @@ categories:
   woven:
     references:
       - dtd-r1.0.1/dtd/images/woven/woven_0003.jpg
-      - dtd-r1.0.1/dtd/images/woven/woven_0012.jpg
       - dtd-r1.0.1/dtd/images/woven/woven_0048.jpg
 
     prompts:
@@ -43,24 +67,22 @@ categories:
       - id: explicit
         text: "A photograph of a tightly woven wicker basket on a wooden table"
   
-  meshed:
+  striped:
     references:
-      - dtd-r1.0.1/dtd/images/meshed/meshed_0025.jpg
-      - dtd-r1.0.1/dtd/images/meshed/meshed_0098.jpg
-      - dtd-r1.0.1/dtd/images/meshed/meshed_0138.jpg
+      - dtd-r1.0.1/dtd/images/striped/striped_0103.jpg
+      - dtd-r1.0.1/dtd/images/striped/striped_0109.jpg
 
     prompts:
       - id: neutral
-        text: "A close-up photograph of an industrial metal cabinet door"
+        text: "A photograph of a casual cotton shirt hanging on a wooden chair"
 
       - id: explicit
-        text: "A close-up photograph of a metal wire mesh cabinet door"
+        text: "A photograph of a striped cotton shirt hanging on a wooden chair"
 
   cobwebbed:
       references:
         - dtd-r1.0.1/dtd/images/cobwebbed/cobwebbed_0050.jpg
         - dtd-r1.0.1/dtd/images/cobwebbed/cobwebbed_0072.jpg
-        - dtd-r1.0.1/dtd/images/cobwebbed/cobwebbed_0156.jpg
 
       prompts:
         - id: neutral
@@ -68,3 +90,27 @@ categories:
 
         - id: explicit
           text: "A photograph of an abandoned attic corner covered in cobwebs"
+
+  wrinkled:
+      references:
+        - dtd-r1.0.1/dtd/images/wrinkled/wrinkled_0015.jpg
+        - dtd-r1.0.1/dtd/images/wrinkled/wrinkled_0050.jpg
+
+      prompts:
+        - id: neutral
+          text: "A photograph of a white linen shirt hanging in a bright room"
+
+        - id: explicit
+          text: "A photograph of a heavily wrinkled white linen shirt hanging in a bright room"
+
+  polka-dotted:
+      references:
+        - dtd-r1.0.1/dtd/images/polka-dotted/polka-dotted_0097.jpg
+        - dtd-r1.0.1/dtd/images/polka-dotted/polka-dotted_0120.jpg
+
+      prompts:
+        - id: neutral
+          text: "A photograph of a ceramic coffee mug on a wooden table"
+
+        - id: explicit
+          text: "A photograph of a polka-dotted ceramic mug on a wooden table"
