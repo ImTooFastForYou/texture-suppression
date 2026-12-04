@@ -5,7 +5,7 @@ from pathlib import Path
 from PIL import Image
 
 CSV_PATH = "results/results_all_experiments.csv"
-OUT_DIR = Path("results/plots")
+OUT_DIR = Path("results/category_tests/plots")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -245,18 +245,17 @@ best_rows = (
 fig, axes = plt.subplots(len(best_rows), 3, figsize=(9, 2.8 * len(best_rows)))
 for row_idx, r in best_rows.iterrows():
     base_p = (
-        Path("outputs/baselines")
+        Path("outputs/category_tests/baselines")
         / r["category"]
         / r["prompt_id"]
         / str(r["seed"])
         / "baseline.jpg"
     )
     sup_p = (
-        Path("outputs")
+        Path("outputs/category_tests/suppressed")
         / r["exp_name"]
         / r["category"]
         / r["prompt_id"]
-        / "suppressed"
         / str(r["seed"])
         / r["reference"]
     )

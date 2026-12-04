@@ -103,7 +103,7 @@ def evaluate_experiment(
     outputs_root,
     exp_name="default",
     csv_out="metrics.csv",
-    baselines_root="outputs/baselines",
+    baselines_root="outputs/category_tests/baselines",
 ):
     with open(config_path, "r") as f:
         config = yaml.safe_load(f)
@@ -116,7 +116,7 @@ def evaluate_experiment(
         prompt_map = {p["id"]: p["text"] for p in cat_cfg["prompts"]}
 
         for prompt_id, prompt_text in prompt_map.items():
-            sup_root = root / category / prompt_id / "suppressed"
+            sup_root = root / category / prompt_id
             base_root = Path(baselines_root) / category / prompt_id
             if not sup_root.exists():
                 continue
@@ -183,16 +183,16 @@ def evaluate_experiment(
 if __name__ == "__main__":
     evaluator = TextureEvaluator()
     all_dfs = []
-    for exp_dir in sorted(Path("outputs").iterdir()):
-        if not exp_dir.is_dir() or exp_dir.name == "baselines":
+    for exp_dir in sorted(Path("outputs/category_tests/suppressed").iterdir()):
+        if not exp_dir.is_dir():
             continue
         df = evaluate_experiment(
             evaluator=evaluator,
             config_path="configs/experiments.yaml",
             outputs_root=exp_dir,
             exp_name=exp_dir.name,
-            csv_out=f"results/per_exp/results_{exp_dir.name}.csv",
-            baselines_root="outputs/baselines",
+            csv_out=f"results/category_tests/per_exp/results_{exp_dir.name}.csv",
+            baselines_root="outputs/category_tests/baselines",
         )
         if not df.empty:
             all_dfs.append(df)
@@ -200,8 +200,10 @@ if __name__ == "__main__":
     if all_dfs:
         full_df = pd.concat(all_dfs, ignore_index=True)
         Path("results").mkdir(exist_ok=True)
-        full_df.to_csv("results/results_all_experiments.csv", index=False)
-        print("\n=== Top configs (moyenne globale) ===")
+        full_df.to_csv(
+            "results/category_tests/results_all_experiments.csv", index=False
+        )
+        print("\n=== Top configs (global mean) ===")
         print(
             full_df.groupby("exp_name")[
                 ["delta_dino_tex", "delta_gram_dist", "delta_clip", "struct_sim"]
