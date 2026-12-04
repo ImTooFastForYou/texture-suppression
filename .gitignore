@@ -27,10 +27,10 @@ huggingface_cache/
 # Data
 dtd-r1.0.1
 *.tar.gz
-*.csv
 
 # Generated outputs
 outputs/
+results/
 runs/
 
 # IDE
