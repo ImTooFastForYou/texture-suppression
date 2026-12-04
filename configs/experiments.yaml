@@ -3,6 +3,7 @@ experiment:
 
 generation:
   num_steps: 30
+  crop_seed : 0
 
 seeds:
   - 0
@@ -114,3 +115,40 @@ categories:
 
         - id: explicit
           text: "A photograph of a polka-dotted ceramic mug on a wooden table"
+
+crop_prompts:
+  - id: street_bike
+    text: "A street photograph of a red bicycle parked next to an old city building wall"
+
+  - id: cafe_alley
+    text: "A sunlit European alley with a small cafe table and two chairs outside"
+
+  - id: portrait_park
+    text: "A candid portrait of a young woman wearing a winter sweater standing in a park"
+
+  - id: living_room
+    text: "A cozy living room with a sofa, a floor lamp, and a rug under a coffee table"
+
+  - id: kitchen_counter
+    text: "A bright kitchen interior with a ceramic bowl of fruit on a countertop in front of a wall"
+
+  - id: shirt_chair
+    text: "A photograph of a casual men's shirt draped over a chair near a window"
+
+  - id: bench_garden
+    text: "A garden path leading to a park bench surrounded by greenery"
+
+  - id: market_stall
+    text: "A rustic outdoor market table with fresh vegetables and baskets"
+
+  - id: doorway
+    text: "A blue entrance door set into the facade of a historic house with a potted plant"
+
+  - id: bedroom_bed
+    text: "A sunlit minimalist bedroom with a made bed, a nightstand, and a framed picture"
+
+  - id: cat_armchair
+    text: "A sleeping orange cat curled up on a vintage armchair"
+
+  - id: bookshelf_desk
+    text: "A study corner with a laptop on a desk in front of a wall and curtains"
