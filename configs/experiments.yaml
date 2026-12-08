@@ -152,3 +152,273 @@ crop_prompts:
 
   - id: bookshelf_desk
     text: "A study corner with a laptop on a desk in front of a wall and curtains"
+
+  # --- 1. Architecture & Urban Streets (18) ---
+  - id: vespa_facade
+    text: "A yellow motor scooter parked in front of a historic building facade"
+
+  - id: courtyard_fountain
+    text: "A quiet Mediterranean courtyard with a small fountain and potted lemon trees"
+
+  - id: town_square
+    text: "An empty European town square with a bronze statue and street lamps at sunrise"
+
+  - id: balcony_flowers
+    text: "An apartment balcony overlooking a narrow street with red geraniums in planter boxes"
+
+  - id: old_bridge
+    text: "A pedestrian footbridge crossing a calm canal lined with old town houses"
+
+  - id: bookstore_front
+    text: "The exterior of a small independent bookstore with a green awning and a chalkboard sign"
+
+  - id: subway_stairs
+    text: "A quiet outdoor staircase descending beside a tall urban building with a metal handrail"
+
+  - id: church_plaza
+    text: "A sunny village plaza in front of an old church with a single park bench"
+
+  - id: mailbox_wall
+    text: "A bright red postbox mounted against the exterior wall of a corner building"
+
+  - id: street_lamp_alley
+    text: "A narrow side street with a vintage lamppost and a parked blue bicycle"
+
+  - id: patio_umbrella
+    text: "An outdoor restaurant terrace with white umbrellas and neatly arranged dining tables"
+
+  - id: clock_tower
+    text: "A historic town clock tower rising behind a row of small shops and a street tree"
+
+  - id: warehouse_gate
+    text: "A large industrial sliding door on the side of an old city warehouse with a delivery van nearby"
+
+  - id: bus_stop_street
+    text: "A modern glass bus shelter along an old city sidewalk with autumn leaves on the ground"
+
+  - id: garden_archway
+    text: "An arched garden gateway framed by climbing ivy leading into a sunlit yard"
+
+  - id: train_platform
+    text: "A quiet rural train station platform with an empty waiting bench and a station clock"
+
+  - id: harbor_walkway
+    text: "A waterfront promenade with mooring bollards and colorful fishing boats docked along the pier"
+
+  - id: library_entrance
+    text: "The grand entrance of a classic public library with tall columns and a person walking up the steps"
+
+  # --- 2. Interiors & Home Spaces (18) ---
+  - id: dining_table_vase
+    text: "A bright dining room with a long table, four chairs, and a glass vase of tulips in the center"
+
+  - id: fireplace_mantel
+    text: "A cozy living room hearth with framed photographs on the mantel and a small armchair beside it"
+
+  - id: entryway_console
+    text: "A home entryway with a console table, a round mirror, and a pair of boots on the floor"
+
+  - id: reading_nook
+    text: "A quiet reading nook by a tall window with an upholstered chair, a throw blanket, and a small side table"
+
+  - id: bathroom_vanity
+    text: "A sunlit bathroom with a white sink, a round mirror, and folded hand towels on a shelf"
+
+  - id: coffee_shop_corner
+    text: "A quiet corner of a coffee shop with a small round table, a ceramic mug, and a bench against the wall"
+
+  - id: art_studio
+    text: "A painter's studio with a canvas on an easel standing near a tall window and a work table"
+
+  - id: hallway_runner
+    text: "A bright apartment hallway with a long floor mat, a coat rack, and a closed door at the end"
+
+  - id: kitchen_island
+    text: "A sunlit kitchen with a large island, two bar stools, and a kettle resting on the counter"
+
+  - id: music_room
+    text: "A home music corner with an acoustic guitar leaning next to an amplifier and a framed poster"
+
+  - id: sunroom_plants
+    text: "A bright sunroom filled with indoor plants arranged on shelves and a lounge chair on the floor"
+
+  - id: guest_bedroom
+    text: "A calm guest bedroom with two pillows on the bed, a bedside lamp, and closed window drapes"
+
+  - id: home_office
+    text: "A minimalist workspace with a desktop monitor on a desk, an office chair, and a bulletin board on the wall"
+
+  - id: laundry_basket
+    text: "A tidy utility room with a laundry hamper, neatly folded clothes on a counter, and hanging shelves"
+
+  - id: bakery_counter
+    text: "The interior of a neighborhood bakery with pastries displayed under glass in front of the back wall"
+
+  - id: hotel_lobby
+    text: "A boutique hotel lounge with two armchairs, a low table, and a large floor carpet"
+
+  - id: attic_window
+    text: "A quiet attic room with a small desk placed under a sloped roof window and a chair"
+
+  - id: nursery_corner
+    text: "A bright nursery room with a baby crib, a rocking chair, and a soft play mat on the floor"
+
+  # --- 3. Portraits & Clothing (16) ---
+  - id: man_coat_street
+    text: "A portrait of a man in a long winter coat standing on a city sidewalk"
+
+  - id: woman_scarf_cafe
+    text: "A young woman wearing a warm scarf sitting at an outdoor cafe table with a cup of tea"
+
+  - id: child_backpack
+    text: "A schoolchild wearing a jacket and a backpack standing in front of a school entrance"
+
+  - id: musician_jacket
+    text: "A street musician in a casual jacket holding an acoustic guitar on a quiet plaza"
+
+  - id: barista_apron
+    text: "A smiling barista wearing a dark apron standing behind a cafe counter"
+
+  - id: elderly_hat_park
+    text: "An elderly man wearing a flat cap and a cardigan sitting on a park bench"
+
+  - id: woman_dress_garden
+    text: "A woman wearing a summer dress holding a sun hat while walking through a botanical garden"
+
+  - id: cyclist_hoodie
+    text: "A young person wearing a hoodie leaning on a bicycle beside an urban wall"
+
+  - id: chef_kitchen
+    text: "A chef in a kitchen uniform placing a plate of fresh salad onto a counter"
+
+  - id: student_tote
+    text: "A university student carrying a shoulder bag and wearing a pullover on a campus walkway"
+
+  - id: hiker_vest
+    text: "A hiker wearing an outdoor vest and a beanie standing on a mountain overlook"
+
+  - id: artist_overalls
+    text: "A ceramicist wearing work overalls shaping a vessel on a workshop table"
+
+  - id: woman_blazer_office
+    text: "A professional woman in a tailored blazer holding a notebook near an office window"
+
+  - id: runner_track
+    text: "A jogger wearing athletic wear tying a sneaker beside an outdoor running track"
+
+  - id: florist_shop
+    text: "A florist wearing a collared shirt arranging fresh bouquets at a shop counter"
+
+  - id: traveler_poncho
+    text: "A traveler wearing a warm shawl standing with a suitcase on a sunlit station concourse"
+
+  # --- 4. Nature & Outdoor Landscapes (14) ---
+  - id: forest_trail
+    text: "A winding footpath running through a sunlit forest with a trail signpost"
+
+  - id: coastal_cliff
+    text: "A dramatic coastal overlook with a white lighthouse perched above the sea"
+
+  - id: mountain_cabin
+    text: "A small alpine cabin sitting beside a clear stream in a green valley"
+
+  - id: botanical_pond
+    text: "A tranquil garden pond with floating lily pads and a small red bridge in the background"
+
+  - id: desert_road
+    text: "A straight two-lane highway stretching across a dry landscape with a single road sign"
+
+  - id: orchard_ladder
+    text: "An apple orchard in autumn with a tall ladder leaning against a fruit tree"
+
+  - id: beach_chair
+    text: "A folding beach chair and a blue umbrella set up on an empty shore facing the ocean"
+
+  - id: vineyard_hill
+    text: "Rows of grapevines climbing a sunlit hillside with a small farmhouse at the top"
+
+  - id: riverbank_boat
+    text: "A small rowboat pulled up onto a quiet riverbank beside tall reeds"
+
+  - id: park_pergola
+    text: "A shaded park walkway passing under a pergola with a drinking fountain on the side"
+
+  - id: meadow_fence
+    text: "A rural pasture divided by a low farm fence with a solitary oak tree in the distance"
+
+  - id: canyon_overlook
+    text: "A hiking trail railing overlooking a wide valley under a clear afternoon sky"
+
+  - id: japanese_garden
+    text: "A serene traditional garden with a lantern standing beside a courtyard path and a maple tree"
+
+  - id: snowy_pine_bench
+    text: "A quiet winter park with a clear bench standing beside tall evergreen trees and a path"
+
+  # --- 5. Everyday Objects & Still Life (12) ---
+  - id: breakfast_table
+    text: "A morning breakfast setup with a croissant on a plate and a cup of coffee on a tablecloth"
+
+  - id: open_notebook
+    text: "An open journal and a fountain pen resting beside eyeglasses on a sunlit desk surface"
+
+  - id: ceramic_pitcher
+    text: "A tall white pitcher filled with wildflowers standing on a windowsill"
+
+  - id: vintage_suitcase
+    text: "A classic suitcase and a brown handbag placed next to a doorway"
+
+  - id: fruit_tray
+    text: "Fresh pears, grapes, and a knife arranged on a serving tray resting on a kitchen table"
+
+  - id: coffee_books
+    text: "A stack of hardcover books topped with a pair of headphones on a bedside table"
+
+  - id: potted_cactus
+    text: "Three small potted succulents lined up on a sunny shelf against a bright interior wall"
+
+  - id: tea_service
+    text: "A porcelain teapot and two teacups set on a low living room table"
+
+  - id: running_shoes
+    text: "A pair of white sneakers placed neatly beside a gym bag on an entryway floor"
+
+  - id: folded_blankets
+    text: "A neat stack of folded blankets and a cushion resting at the foot of a bed"
+
+  - id: table_lamp_clock
+    text: "A brass table lamp and a small alarm clock standing on a nightstand"
+
+  - id: picnic_blanket
+    text: "A sunlit park lawn with a spread picnic blanket, two glasses, and a loaf of bread"
+
+  # --- 6. Animals & Vehicles in Context (10) ---
+  - id: dog_porch
+    text: "A golden retriever lying calmly on the front porch of a suburban house"
+
+  - id: cat_windowsill
+    text: "A black and white cat sitting on an interior windowsill looking outside"
+
+  - id: pigeon_sidewalk
+    text: "A single pigeon standing on a city sidewalk next to a bright yellow curb"
+
+  - id: horse_barn
+    text: "A brown horse looking out from a stable door in a sunny farmyard"
+
+  - id: sparrow_fence
+    text: "A small songbird perched on top of a backyard boundary fence in morning light"
+
+  - id: dog_rug
+    text: "A sleeping beagle curled up on a living room floor mat next to a sofa leg"
+
+  - id: classic_car_wall
+    text: "A vintage green hatchback parked parallel to an old downtown building wall"
+
+  - id: delivery_bike
+    text: "A cargo bicycle with a front crate parked on a quiet city plaza"
+
+  - id: tram_avenue
+    text: "A red city tram stopped along a historic downtown street lined with old buildings"
+
+  - id: motorcycle_garage
+    text: "A silver cafe racer motorcycle parked in front of a closed workshop door"
